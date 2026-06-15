@@ -1,0 +1,6 @@
+# Reasonix project-local config (global skill lives in ~/.reasonix)
+.reasonix/
+
+# OS junk
+Thumbs.db
+.DS_Store
