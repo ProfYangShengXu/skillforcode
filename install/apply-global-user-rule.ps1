@@ -1,6 +1,11 @@
 # Apply code-delivery-gate to Cursor global User Rules (every conversation)
 $rulePath = Join-Path $env:USERPROFILE ".cursor\skills\code-delivery-gate\USER-RULE.md"
 if (-not (Test-Path $rulePath)) {
+    # Fallback: read straight from the repo so the documented one-liner works before copying.
+    $repoCopy = Join-Path $PSScriptRoot "..\.cursor\skills\code-delivery-gate\USER-RULE.md"
+    if (Test-Path $repoCopy) { $rulePath = (Resolve-Path $repoCopy).Path }
+}
+if (-not (Test-Path $rulePath)) {
     Write-Error "Missing: $rulePath"
     exit 1
 }
